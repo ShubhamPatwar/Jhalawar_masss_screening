@@ -203,6 +203,3 @@ The dataset is not included in this repository because it contains personal heal
 3. **Screening flag ≠ confirmed cancer:** `Test_Result == Suspect` is an **initial screening flag**, not a histopathological oral cancer diagnosis.
 4. **Counter-examples in the cohort:** **Private Job** (`5`), **Housewife** (`4`), and **Driver** (`1`) also produced `Suspect` cases, showing risk is not exclusive to outdoor/manual roles.
 
-### Recommended Repo Wording
-- **Avoid:** *"People eating tobacco and working as farmers or labourers are more prone to oral cancer."*
-- **Use:** *"In the `df2` screening cohort, `Suspect` flags are heavily concentrated among **Labourers** (`11/31`) and **Farmers** (`10/31`), alongside elevated **Tobacco** exposure; however, because these groups also dominate screening volume and **Mouth Ulcers** shows strong enrichment (`3.40%` vs. `0.39%`), confirming true elevated risk requires **denominator-normalized rates**, **Fisher's exact / multivariable logistic regression** (adjusting for Age, Sex, and habits), and **clinical confirmation**."*
