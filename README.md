@@ -18,6 +18,12 @@ Published accuracy figures differ between sources:
 | [Multi-centre validation (company-reported)](https://sascan.in/start-up-develops-device-for-early-spotting-of-oral-cancers/) | 83% | 72% |
 | [Independent prospective study](https://www.sciencedirect.com/science/article/abs/pii/S2212555824000772) | 43% | reported as poor |
 
+
+## Resources
+
+- [Click here for the EDA notebook and code](EDA.ipynb)
+- [Click here for the dataset (Excel)](data/Dataset_jhalawar.xlsx)
+
 ## Dataset
 About 4,000 people were screened; 3,850 records are in the consolidated dataset, dated 27 Aug 2024 to 18 Jan 2025.
 
