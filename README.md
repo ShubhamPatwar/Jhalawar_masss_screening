@@ -197,9 +197,3 @@ The dataset is not included in this repository because it contains personal heal
 - **Count concentration:** **Labourer** (`11`) and **Farmer** (`10`) make up **21 of the 31** `Suspect` results.
 - **Exposure alignment:** Both occupations have high **Tobacco** prevalence in the cohort (**74.8%** for Labourers, **67.4%** for Farmers), and **Tobacco** users overall have a higher `Suspect` rate than non-users (**~2.4×** in univariate checks).
 
-### Why You Should Qualify It as a Data Scientist
-1. **Exposure & sampling bias (denominator effect):** **Labourer** (`30.6%`) and **Farmer** (`24.4%`) together represent **55.0%** of all scanned patients—so high `Suspect` counts partly reflect who showed up to be screened, not necessarily higher per-person hazard.
-2. **Unmeasured confounders:** The analysis has not yet adjusted for **Age**, **Sex**, **Liquor**, **cumulative duration/intensity**, or **Mouth Ulcers** (which showed **3.40%** vs. **0.39%** `Suspect` detection—an **8.96×** odds ratio in cell `[99]`).
-3. **Screening flag ≠ confirmed cancer:** `Test_Result == Suspect` is an **initial screening flag**, not a histopathological oral cancer diagnosis.
-4. **Counter-examples in the cohort:** **Private Job** (`5`), **Housewife** (`4`), and **Driver** (`1`) also produced `Suspect` cases, showing risk is not exclusive to outdoor/manual roles.
-
