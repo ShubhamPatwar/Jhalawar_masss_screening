@@ -47,7 +47,6 @@ The dataset is not included in this repository because it contains personal heal
 * Flagged potential duplicates and conflicting entries in `Data_Flags` for auditability rather than silently dropping rows.
 
 
-
 ## Findings
 
 ### Sex Distribution
@@ -190,17 +189,20 @@ The dataset is not included in this repository because it contains personal heal
 - **Strong enrichment in ulcer cases:** Patients with mouth ulcers account for **18 of the 31** `Suspect` results (`3.40%` detection rate vs. `0.39%` without mouth ulcers—an **8.96× odds ratio**).
 - **Volume vs. rate contrast:** Most `Suspect`-free patients fall in the non-ulcer group (`3,308` Negative), yet ulcer-positive patients are flagged at nearly **9×** the rate.
 
-## Final Summary
+## Conclusion & Critical Analysis: Tobacco Use, Farming/Labour Occupations, and Oral Cancer Risk
 
-This exploratory data analysis (EDA) of the Jhalawar mass screening dataset (**`df2`**, **3,850** records across **22** columns) covers data hygiene, cohort demographics, occupational patterns, habit/clinical co-occurrence, and **`Test_Result`** (`Suspect`) outcomes.
+> **Bottom Line (Partially True — Supported for *volume*, Not Yet Proven for *true risk*):** In this screening dataset (`EDA`, `n = 3,850`), **Labourers** (`11` of `31` Suspect cases) and **Farmers** (`10` of `31`) account for the majority of **`Suspect`** flags (**67.7%** combined), and **Tobacco** shows higher univariate `Suspect` enrichment (**1.10%** vs. **0.45%**). However, calling them *more prone to oral cancer* based on these counts alone overstates what the data can prove.
 
-### Key Highlights
-- **Data Cleaning & Auditability:** Preserved all **3,850** rows without silent deletion; removed multi-row Excel header artifacts, derived `Age_Group` and `Test_Month`, standardized `Sex`, `Yes`/`No` indicators, and occupation spelling variants (23 categories), logged missingness/conflicts in `Data_Flags`, and harmonized the single `Unclear` result into `Negative` (**3,819 Negative**, **31 Suspect**).
-- **Demographics & Occupations:** Screened **3,061 males (79.5%)** and **789 females (20.5%)**, peaking in the **`20-30`** and **`30-40`** age brackets. **Labourer** (30.6%), **Farmer** (24.4%), and **Housewife** (15.6%) represent **70.6%** of scans, with an **`n >= 15`** cutoff applied to profession heatmaps to reduce small-sample percentage noise.
-- **Habits & Co-Occurrence:** **Tobacco** is the primary exposure (**2,089** `Yes`), ahead of **Mouth Ulcers** (**529**) and **Smoking** (**458**), while **BP** (**49**) and **Diabetes** (**10**) are comparatively sparse. Multi-habit overlaps (`Tobacco`, `Smoking`, `Liquor`) are heavily male, whereas female users are predominantly single-habit.
-- **Screening Outcomes (`Suspect`):** The **31** `Suspect` cases (**0.81%**) occur across **Labourer** (11), **Farmer** (10), **Private Job** (5), **Housewife** (4), and **Driver** (1). In univariate checks, **Liquor** (`2.60%` vs. `0.77%`) and **Tobacco** (`1.10%` vs. `0.45%`) show elevated suspect rates, while **Mouth Ulcers** shows the strongest enrichment (**18 of 31** `Suspect` cases; **3.40%** vs. **0.39%** without ulcers).
+### Why the Statement Is Partially Supported
+- **Count concentration:** **Labourer** (`11`) and **Farmer** (`10`) make up **21 of the 31** `Suspect` results.
+- **Exposure alignment:** Both occupations have high **Tobacco** prevalence in the cohort (**74.8%** for Labourers, **67.4%** for Farmers), and **Tobacco** users overall have a higher `Suspect` rate than non-users (**~2.4×** in univariate checks).
 
-### Limitations & Next Steps
-- **Rare-event & confounding checks:** Because `Suspect` is sparse (**0.81%**), confirm univariate gaps with **Fisher's exact tests** and **age/sex/occupation-adjusted logistic regression**.
-- **Non-habit & visual review:** Audit `Housewife` and non-tobacco `Suspect` records alongside oral photo flags (`Photo_Lip`, `Photo_Gum`, `Photo_Tongue`).
-- **Repository assets:** Ensure all referenced PNG figures are committed under `assets/` so GitHub renders every chart cleanly.
+### Why You Should Qualify It as a Data Scientist
+1. **Exposure & sampling bias (denominator effect):** **Labourer** (`30.6%`) and **Farmer** (`24.4%`) together represent **55.0%** of all scanned patients—so high `Suspect` counts partly reflect who showed up to be screened, not necessarily higher per-person hazard.
+2. **Unmeasured confounders:** The analysis has not yet adjusted for **Age**, **Sex**, **Liquor**, **cumulative duration/intensity**, or **Mouth Ulcers** (which showed **3.40%** vs. **0.39%** `Suspect` detection—an **8.96×** odds ratio in cell `[99]`).
+3. **Screening flag ≠ confirmed cancer:** `Test_Result == Suspect` is an **initial screening flag**, not a histopathological oral cancer diagnosis.
+4. **Counter-examples in the cohort:** **Private Job** (`5`), **Housewife** (`4`), and **Driver** (`1`) also produced `Suspect` cases, showing risk is not exclusive to outdoor/manual roles.
+
+### Recommended Repo Wording
+- **Avoid:** *"People eating tobacco and working as farmers or labourers are more prone to oral cancer."*
+- **Use:** *"In the `df2` screening cohort, `Suspect` flags are heavily concentrated among **Labourers** (`11/31`) and **Farmers** (`10/31`), alongside elevated **Tobacco** exposure; however, because these groups also dominate screening volume and **Mouth Ulcers** shows strong enrichment (`3.40%` vs. `0.39%`), confirming true elevated risk requires **denominator-normalized rates**, **Fisher's exact / multivariable logistic regression** (adjusting for Age, Sex, and habits), and **clinical confirmation**."*
